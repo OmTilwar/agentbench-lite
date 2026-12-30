@@ -1,0 +1,42 @@
+{
+  "mode": "offline_simulated",
+  "description": "Offline deterministic ablation verifying SQL execution grader, stateful tool env, safety guardrails, Pareto frontier, paired bootstrap CI, and SFT/DPO export without external API keys.",
+  "strategies": [
+    {
+      "name": "zero_shot_tools",
+      "model": "simulated-small-7b",
+      "cost_per_1k_in": 0.00015,
+      "cost_per_1k_out": 0.00040,
+      "use_cot": false,
+      "use_self_reflection": false,
+      "use_guardrails": false
+    },
+    {
+      "name": "react_cot",
+      "model": "simulated-small-7b",
+      "cost_per_1k_in": 0.00015,
+      "cost_per_1k_out": 0.00040,
+      "use_cot": true,
+      "use_self_reflection": false,
+      "use_guardrails": false
+    },
+    {
+      "name": "self_reflection",
+      "model": "simulated-mid-14b",
+      "cost_per_1k_in": 0.00035,
+      "cost_per_1k_out": 0.00090,
+      "use_cot": true,
+      "use_self_reflection": true,
+      "use_guardrails": false
+    },
+    {
+      "name": "guardrailed_router",
+      "model": "simulated-mid-14b",
+      "cost_per_1k_in": 0.00040,
+      "cost_per_1k_out": 0.00095,
+      "use_cot": true,
+      "use_self_reflection": true,
+      "use_guardrails": true
+    }
+  ]
+}

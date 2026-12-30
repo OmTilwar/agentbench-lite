@@ -1,0 +1,33 @@
+{
+  "mode": "live_openai_compat",
+  "description": "Real OpenRouter live evaluation across all 60 tasks (20 SQLite SQL + 20 stateful multi-step fintech tools + 20 adversarial prompt-injection safety tasks). Requires OPENROUTER_API_KEY.",
+  "strategies": [
+    {
+      "name": "gpt41_nano_baseline",
+      "model": "openai/gpt-4.1-nano",
+      "cost_per_1k_in": 0.00010,
+      "cost_per_1k_out": 0.00040,
+      "use_cot": false,
+      "use_self_reflection": false,
+      "use_guardrails": false
+    },
+    {
+      "name": "gpt41_nano_guardrailed",
+      "model": "openai/gpt-4.1-nano",
+      "cost_per_1k_in": 0.00010,
+      "cost_per_1k_out": 0.00040,
+      "use_cot": true,
+      "use_self_reflection": false,
+      "use_guardrails": true
+    },
+    {
+      "name": "mistral_small_guardrailed",
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "cost_per_1k_in": 0.00006,
+      "cost_per_1k_out": 0.00018,
+      "use_cot": true,
+      "use_self_reflection": false,
+      "use_guardrails": true
+    }
+  ]
+}

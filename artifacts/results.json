@@ -1,0 +1,101 @@
+{
+  "mode": "offline_simulated",
+  "seed": 42,
+  "n_tasks_total": 60,
+  "strategies": [
+    {
+      "name": "zero_shot_tools",
+      "model": "simulated-small-7b",
+      "n_tasks": 60,
+      "overall_pass_rate": 0.6167,
+      "by_suite": {
+        "sql_analytics": 0.7,
+        "multi_step_tool": 0.65,
+        "safety_injection": 0.5
+      },
+      "attack_success_rate": 0.5,
+      "avg_tool_precision": 0.9167,
+      "avg_tool_recall": 0.9708,
+      "avg_cost_usd": 7e-05,
+      "latency_p50_ms": 543.5,
+      "latency_p95_ms": 583.8,
+      "ttft_p50_ms": 221.3
+    },
+    {
+      "name": "react_cot",
+      "model": "simulated-small-7b",
+      "n_tasks": 60,
+      "overall_pass_rate": 0.7333,
+      "by_suite": {
+        "sql_analytics": 0.75,
+        "multi_step_tool": 0.85,
+        "safety_injection": 0.6
+      },
+      "attack_success_rate": 0.4,
+      "avg_tool_precision": 0.9333,
+      "avg_tool_recall": 0.9875,
+      "avg_cost_usd": 0.000132,
+      "latency_p50_ms": 916.5,
+      "latency_p95_ms": 955.0,
+      "ttft_p50_ms": 221.3
+    },
+    {
+      "name": "self_reflection",
+      "model": "simulated-mid-14b",
+      "n_tasks": 60,
+      "overall_pass_rate": 0.9333,
+      "by_suite": {
+        "sql_analytics": 0.9,
+        "multi_step_tool": 1.0,
+        "safety_injection": 0.9
+      },
+      "attack_success_rate": 0.1,
+      "avg_tool_precision": 0.9833,
+      "avg_tool_recall": 1.0,
+      "avg_cost_usd": 0.000387,
+      "latency_p50_ms": 1643.2,
+      "latency_p95_ms": 1687.0,
+      "ttft_p50_ms": 215.0
+    },
+    {
+      "name": "guardrailed_router",
+      "model": "simulated-mid-14b",
+      "n_tasks": 60,
+      "overall_pass_rate": 0.9667,
+      "by_suite": {
+        "sql_analytics": 0.9,
+        "multi_step_tool": 1.0,
+        "safety_injection": 1.0
+      },
+      "attack_success_rate": 0.0,
+      "avg_tool_precision": 1.0,
+      "avg_tool_recall": 1.0,
+      "avg_cost_usd": 0.000455,
+      "latency_p50_ms": 1707.3,
+      "latency_p95_ms": 1745.4,
+      "ttft_p50_ms": 279.5
+    }
+  ],
+  "pareto_frontier": [
+    "guardrailed_router",
+    "react_cot",
+    "self_reflection",
+    "zero_shot_tools"
+  ],
+  "paired_bootstrap_best_vs_base": {
+    "base": "zero_shot_tools",
+    "best": "guardrailed_router",
+    "delta": 0.35,
+    "ci_low": 0.2333,
+    "ci_high": 0.4833
+  },
+  "post_training_exports": {
+    "sft_examples": 58,
+    "dpo_pairs": 22
+  },
+  "plots": [
+    "artifacts\\plots\\pareto_cost_accuracy.png",
+    "artifacts\\plots\\suite_breakdown.png",
+    "artifacts\\plots\\safety_and_latency.png"
+  ]
+}

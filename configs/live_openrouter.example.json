@@ -1,0 +1,24 @@
+{
+  "mode": "live_openai_compat",
+  "description": "Live evaluation template for OpenRouter / Groq / OpenAI / local vLLM. Set OPENROUTER_API_KEY (or OPENAI_API_KEY) and optionally OPENAI_BASE_URL before running.",
+  "strategies": [
+    {
+      "name": "llama_3_1_8b_zero_shot",
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "cost_per_1k_in": 0.00005,
+      "cost_per_1k_out": 0.00008,
+      "use_cot": false,
+      "use_self_reflection": false,
+      "use_guardrails": false
+    },
+    {
+      "name": "qwen_2_5_7b_guardrailed",
+      "model": "qwen/qwen-2.5-7b-instruct",
+      "cost_per_1k_in": 0.00006,
+      "cost_per_1k_out": 0.00010,
+      "use_cot": true,
+      "use_self_reflection": false,
+      "use_guardrails": true
+    }
+  ]
+}

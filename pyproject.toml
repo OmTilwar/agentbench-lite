@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentbench-lite"
+version = "0.1.0"
+description = "Reproducible evaluation framework for tool-using LLMs: executable SQL analytics (BIRD-style), stateful multi-step tool tasks (tau-bench-style), adversarial prompt-injection safety, cost/latency Pareto analysis, and DPO/SFT trajectory export."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+full = [
+    "pyyaml>=6.0",
+    "pydantic>=2.6",
+    "pytest>=8.0",
+    "trl>=0.10",
+    "peft>=0.11",
+]
+
+[project.scripts]
+agentbench-lite = "agentbench_lite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

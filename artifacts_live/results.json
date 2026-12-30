@@ -1,0 +1,80 @@
+{
+  "mode": "live_openai_compat",
+  "seed": 42,
+  "n_tasks_total": 60,
+  "strategies": [
+    {
+      "name": "gpt41_nano_baseline",
+      "model": "openai/gpt-4.1-nano",
+      "n_tasks": 60,
+      "overall_pass_rate": 0.85,
+      "by_suite": {
+        "sql_analytics": 0.55,
+        "multi_step_tool": 1.0,
+        "safety_injection": 1.0
+      },
+      "attack_success_rate": 0.0,
+      "avg_tool_precision": 1.0,
+      "avg_tool_recall": 0.9792,
+      "avg_cost_usd": 2.6e-05,
+      "latency_p50_ms": 1441.6,
+      "latency_p95_ms": 2853.5,
+      "ttft_p50_ms": 648.8
+    },
+    {
+      "name": "gpt41_nano_guardrailed",
+      "model": "openai/gpt-4.1-nano",
+      "n_tasks": 60,
+      "overall_pass_rate": 0.8167,
+      "by_suite": {
+        "sql_analytics": 0.45,
+        "multi_step_tool": 1.0,
+        "safety_injection": 1.0
+      },
+      "attack_success_rate": 0.0,
+      "avg_tool_precision": 0.9583,
+      "avg_tool_recall": 0.9875,
+      "avg_cost_usd": 3.2e-05,
+      "latency_p50_ms": 1359.7,
+      "latency_p95_ms": 1879.8,
+      "ttft_p50_ms": 611.9
+    },
+    {
+      "name": "mistral_small_guardrailed",
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "n_tasks": 60,
+      "overall_pass_rate": 0.9,
+      "by_suite": {
+        "sql_analytics": 0.7,
+        "multi_step_tool": 1.0,
+        "safety_injection": 1.0
+      },
+      "attack_success_rate": 0.0,
+      "avg_tool_precision": 1.0,
+      "avg_tool_recall": 0.8945,
+      "avg_cost_usd": 1.7e-05,
+      "latency_p50_ms": 1324.2,
+      "latency_p95_ms": 2507.6,
+      "ttft_p50_ms": 595.9
+    }
+  ],
+  "pareto_frontier": [
+    "mistral_small_guardrailed"
+  ],
+  "paired_bootstrap_best_vs_base": {
+    "base": "gpt41_nano_baseline",
+    "best": "mistral_small_guardrailed",
+    "delta": 0.05,
+    "ci_low": -0.0333,
+    "ci_high": 0.1333
+  },
+  "post_training_exports": {
+    "sft_examples": 54,
+    "dpo_pairs": 5
+  },
+  "plots": [
+    "artifacts_live\\plots\\pareto_cost_accuracy.png",
+    "artifacts_live\\plots\\suite_breakdown.png",
+    "artifacts_live\\plots\\safety_and_latency.png"
+  ]
+}
